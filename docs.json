@@ -1,122 +1,163 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Jolt",
+  "theme": "aspen",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#5B7FFF",
+    "light": "#8FA8FF",
+    "dark": "#3D5FDD"
   },
-  "favicon": "/favicon.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/a16z/jolt"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/a16z/jolt"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "installation",
+              "quickstart"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/guests-and-hosts",
+              "concepts/provable-macro",
+              "concepts/runtime-advice",
+              "concepts/preprocessing"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "CLI Reference",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "cli/overview",
+              "cli/new",
+              "cli/build",
+              "cli/run"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Development",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "development/profiling",
+              "development/debugging",
+              "development/troubleshooting"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Architecture",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Overview",
             "pages": [
-              "api-reference/introduction"
+              "architecture/how-it-works",
+              "architecture/overview"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Core Components",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "architecture/emulation",
+              "architecture/r1cs-constraints",
+              "architecture/spartan",
+              "architecture/registers",
+              "architecture/ram",
+              "architecture/instruction-execution",
+              "architecture/bytecode",
+              "architecture/opening-proof"
+            ]
+          },
+          {
+            "group": "Protocols",
+            "pages": [
+              "architecture/twist-and-shout",
+              "architecture/dory",
+              "architecture/blindfold"
+            ]
+          },
+          {
+            "group": "Optimizations",
+            "pages": [
+              "architecture/optimizations/overview",
+              "architecture/optimizations/batched-sumcheck",
+              "architecture/optimizations/batched-openings",
+              "architecture/optimizations/inlines",
+              "architecture/optimizations/small-value",
+              "architecture/optimizations/eq-optimizations",
+              "architecture/optimizations/compression"
+            ]
+          },
+          {
+            "group": "Theory",
+            "pages": [
+              "architecture/theory/multilinear-extensions",
+              "architecture/theory/sumcheck",
+              "architecture/theory/polynomial-commitments",
+              "architecture/theory/memory-checking",
+              "architecture/theory/risc-v"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Macros",
+            "pages": [
+              "api/macros/provable",
+              "api/macros/advice",
+              "api/macros/check-advice"
+            ]
+          },
+          {
+            "group": "Types",
+            "pages": [
+              "api/types/trusted-advice",
+              "api/types/untrusted-advice",
+              "api/types/advice-reader",
+              "api/types/advice-writer"
+            ]
+          },
+          {
+            "group": "Core Functions",
+            "pages": [
+              "api/functions/prove",
+              "api/functions/verify",
+              "api/functions/preprocess",
+              "api/functions/analyze"
+            ]
+          },
+          {
+            "group": "Inlines",
+            "pages": [
+              "api/inlines/overview",
+              "api/inlines/sha2",
+              "api/inlines/keccak256",
+              "api/inlines/blake2",
+              "api/inlines/blake3",
+              "api/inlines/bigint",
+              "api/inlines/secp256k1",
+              "api/inlines/grumpkin"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

@@ -1,0 +1,78 @@
+---
+title: Twist and Shout
+description: Memory checking argument using one-hot addressing and increments
+---
+
+# Twist and Shout Lookup Argument
+
+Twist and Shout is a memory checking argument that forms a core component of Jolt's lookup system. It provides an efficient way to verify memory accesses using one-hot addressing and increment tracking.
+
+## Overview
+
+The Twist and Shout protocol enables efficient memory checking by combining two key techniques:
+
+1. **One-hot addressing**: Memory addresses are encoded in one-hot format, where each address corresponds to a single bit position
+2. **Increment tracking**: Rather than tracking full memory values, the system tracks increments between accesses
+
+This approach significantly reduces the overhead of memory checking in the zkVM context.
+
+## Role in Jolt
+
+Within the Jolt zkVM architecture, Twist and Shout is used for:
+
+- **Instruction lookups**: Verifying that instruction operands and outputs match pre-committed lookup tables
+- **RAM checking**: Tracking reads and writes to random-access memory
+- **Register checking**: Verifying register read and write operations
+- **Bytecode verification**: Ensuring program counter values correctly index into the bytecode
+
+The protocol is implemented across several modules in `jolt-core/zkvm/`:
+
+- `instruction_lookups/`: RA (read-after) virtual sumcheck for instruction lookups
+- `ram/`: RAM read-write checking with RAF (read-after-final) evaluation
+- `registers/`: Register read-write checking
+- `bytecode/`: Bytecode read-RAF checking
+
+## Witness Polynomials
+
+Twist and Shout uses specialized polynomial types for efficient representation:
+
+- **RaPolynomial**: Lazy materialization via a state machine (Round1→Round2→Round3→RoundN) that generates one-hot encodings on demand
+- **SharedRaPolynomials**: Shares equality tables across multiple polynomials to reduce memory usage
+- **Increment polynomials** (`RdInc`, `RamInc`): Track changes in memory values between accesses
+
+These polynomials are committed using the [Dory polynomial commitment scheme](./dory).
+
+## Technical Details
+
+The protocol operates through the following phases:
+
+1. **Witness generation**: Convert execution trace into committed polynomials including increment and one-hot RA polynomials
+2. **Read-write checking**: Use sumcheck protocols to verify that reads return correct values based on prior writes
+3. **RAF evaluation**: Verify "read-after-final" constraints ensuring memory consistency
+4. **Claim reductions**: Reduce memory checking claims to polynomial openings
+
+### Configuration
+
+The Twist and Shout implementation is configurable through `OneHotParams`, `OneHotConfig`, and `ReadWriteConfig` in `zkvm/config.rs`, which control:
+
+- Chunk sizes for memory regions
+- Number of phase rounds
+- Booleanity checking parameters
+
+## Academic Reference
+
+For the full protocol specification and security analysis, see:
+
+**[Twist and Shout: Faster memory checking arguments via one-hot addressing and increments](https://eprint.iacr.org/2025/105)**  
+Srinath Setty, Justin Thaler
+
+This paper details the theoretical foundations and performance improvements of the Twist and Shout approach over traditional memory checking techniques.
+
+## Implementation Notes
+
+The Jolt implementation uses a forked version of arkworks-algebra from the `a16z/arkworks-algebra` repository (branch `dev/twist-shout`) to support the specialized curve operations required by Twist and Shout.
+
+Performance-critical aspects:
+- The sumcheck inner loop dominates proving time, especially during polynomial binding and equality polynomial evaluations
+- `SharedRaPolynomials` avoids per-polynomial memory duplication for RA indices
+- Increment polynomials use compact representations to minimize field element conversions
