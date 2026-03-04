@@ -1,0 +1,179 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Jolt",
+  "projectDescription": "A fast, extensible, and fully open-source zkVM for RISC-V using lookup-based proving.",
+  "theme": "aspen",
+  "primaryColor": "#5B7FFF",
+  "lightColor": "#8FA8FF",
+  "darkColor": "#3D5FDD",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/guests-and-hosts",
+              "concepts/provable-macro",
+              "concepts/runtime-advice",
+              "concepts/preprocessing"
+            ]
+          },
+          {
+            "group": "CLI Reference",
+            "pages": [
+              "cli/overview",
+              "cli/new",
+              "cli/build",
+              "cli/run"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "development/profiling",
+              "development/debugging",
+              "development/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Architecture",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "architecture/how-it-works",
+              "architecture/overview"
+            ]
+          },
+          {
+            "group": "Core Components",
+            "pages": [
+              "architecture/emulation",
+              "architecture/r1cs-constraints",
+              "architecture/spartan",
+              "architecture/registers",
+              "architecture/ram",
+              "architecture/instruction-execution",
+              "architecture/bytecode",
+              "architecture/opening-proof"
+            ]
+          },
+          {
+            "group": "Protocols",
+            "pages": [
+              "architecture/twist-and-shout",
+              "architecture/dory",
+              "architecture/blindfold"
+            ]
+          },
+          {
+            "group": "Optimizations",
+            "pages": [
+              "architecture/optimizations/overview",
+              "architecture/optimizations/batched-sumcheck",
+              "architecture/optimizations/batched-openings",
+              "architecture/optimizations/inlines",
+              "architecture/optimizations/small-value",
+              "architecture/optimizations/eq-optimizations",
+              "architecture/optimizations/compression"
+            ]
+          },
+          {
+            "group": "Theory",
+            "pages": [
+              "architecture/theory/multilinear-extensions",
+              "architecture/theory/sumcheck",
+              "architecture/theory/polynomial-commitments",
+              "architecture/theory/memory-checking",
+              "architecture/theory/risc-v"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Macros",
+            "pages": [
+              "api/macros/provable",
+              "api/macros/advice",
+              "api/macros/check-advice"
+            ]
+          },
+          {
+            "group": "Types",
+            "pages": [
+              "api/types/trusted-advice",
+              "api/types/untrusted-advice",
+              "api/types/advice-reader",
+              "api/types/advice-writer"
+            ]
+          },
+          {
+            "group": "Core Functions",
+            "pages": [
+              "api/functions/prove",
+              "api/functions/verify",
+              "api/functions/preprocess",
+              "api/functions/analyze"
+            ]
+          },
+          {
+            "group": "Inlines",
+            "pages": [
+              "api/inlines/overview",
+              "api/inlines/sha2",
+              "api/inlines/keccak256",
+              "api/inlines/blake2",
+              "api/inlines/blake3",
+              "api/inlines/bigint",
+              "api/inlines/secp256k1",
+              "api/inlines/grumpkin"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Zero-knowledge virtual machine for RISC-V (RV64IMAC)",
+    "Lookup-based proving with sumcheck protocols",
+    "Dory polynomial commitment scheme",
+    "BlindFold zero-knowledge protocol",
+    "Runtime advice system for prover hints",
+    "Optimized cryptographic inlines (SHA2, Keccak, secp256k1, etc.)",
+    "CLI tool for project scaffolding and building",
+    "Comprehensive profiling and debugging tools"
+  ],
+  "publicApiSurface": [
+    "#[jolt::provable] - Main macro for marking functions as provable",
+    "#[jolt::advice] - Macro for runtime advice functions",
+    "check_advice! - Macro for verifying advice constraints",
+    "check_advice_eq! - Macro for equality verification",
+    "TrustedAdvice<T> - Wrapper for trusted advice inputs",
+    "UntrustedAdvice<T> - Wrapper for untrusted advice inputs",
+    "AdviceReader - Reading runtime advice from prover",
+    "AdviceWriter - Writing runtime advice to guest",
+    "prove() - Generated proving function",
+    "verify() - Generated verification function",
+    "preprocess() - Preprocessing for proving/verification",
+    "analyze() - Trace analysis without proving",
+    "jolt new - Create new Jolt project",
+    "jolt build - Build guest programs",
+    "jolt run - Run ELF binaries in emulator",
+    "Cryptographic inlines: jolt-inlines-sha2, jolt-inlines-keccak256, jolt-inlines-blake2, jolt-inlines-blake3, jolt-inlines-bigint, jolt-inlines-secp256k1, jolt-inlines-grumpkin"
+  ]
+}
