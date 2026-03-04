@@ -46,7 +46,8 @@
               "cli/overview",
               "cli/new",
               "cli/build",
-              "cli/run"
+              "cli/run",
+              "cli/generate"
             ]
           },
           {
